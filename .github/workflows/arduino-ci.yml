@@ -17,6 +17,7 @@ jobs:
         uses: arduino/arduino-lint-action@v2
         with:
           compliance: permissive
+          path: src/702_MAX6675_solder_station
 
   build:
     needs: lint
