@@ -2,6 +2,15 @@
 
 A simple soldering station based on the Hakko 907 / 702 soldering iron, using an ATmega8 microcontroller and MAX6675 K-type thermocouple amplifier.
 
+## Table of Contents
+
+- [Features](#features)
+- [Hardware](#hardware)
+- [Software](#software)
+- [Building & Flashing](#building--flashing)
+- [Project Structure](#project-structure)
+- [License](#license)
+
 ## Features
 
 - **Hakko 907 / 702 compatible** — designed for use with standard 702-style soldering irons
