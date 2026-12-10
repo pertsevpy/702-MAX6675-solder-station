@@ -20,7 +20,7 @@ jobs:
           arduino-cli-version: latest
 
       - name: Install MiniCore board package
-        run: arduino-cli core install MiniCore:avr
+        run: arduino-cli core install MiniCore:avr --additional-urls https://mcudude.github.io/MiniCore/package_MCUdude_MiniCore_index.json
 
       - name: Compile sketch
         run: |
