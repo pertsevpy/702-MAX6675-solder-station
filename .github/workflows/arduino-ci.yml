@@ -1,0 +1,33 @@
+name: Arduino CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          arduino-cli-version: latest
+
+      - name: Install MiniCore board package
+        run: arduino-cli core install MiniCore:avr
+
+      - name: Compile sketch
+        run: |
+          cd src
+          arduino-cli compile \
+            --fqbn MiniCore:avr:8 \
+            --board-options "clock=8MHz_internal" \
+            --build-property "compiler.cpp.extra_flags=-D__AVR_ATmega8__ -DF_CPU=8000000L" \
+            --build-path build \
+            702_MAX6675_solder_station/702_MAX6675_solder_station.ino
